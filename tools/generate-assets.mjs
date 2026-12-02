@@ -28,7 +28,7 @@ const num=n=>Number(n.toFixed(3));
 function art(target,recipe,bezel,dial,mask=false) {
   const {width:w,height:h}=TARGETS[target], mono=target==='diorite';
   let b=palette(FINISHES.bezel[bezel-1]), d=palette(FINISHES.dial[dial-1]);
-  if(target!=='venu2s' && !mono) {
+  if(!mono) {
     // Deliberate Pebble 2-bit-per-channel materials. Generic nearest-color
     // conversion makes photographic brass olive/pink and erases pale enamel.
     const metals=[
@@ -51,7 +51,7 @@ function art(target,recipe,bezel,dial,mask=false) {
   }
   if(mask){b={...b,bezelHi:'#ffffff',bezelMid:'#aaaaaa',bezelLo:'#555555'};d={...d,faceHi:'#000000',faceMid:'#000000',face:'#000000'};}
   const cx=w/2,cy=h/2,round=w===h,outer=w/2-1;
-  const r=target==='venu2s'?142:w*(round?.40:.43);
+  const r=w*(round?.40:.43);
   const ink=DIAL_DARK[dial-1]?'#ffffff':'#000000',paper=DIAL_DARK[dial-1]?'#000000':'#ffffff';
   const circle=(radius,fill,stroke='none',sw=1)=>`<circle cx="${cx}" cy="${cy}" r="${num(radius)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
   const rect=(inset,fill,stroke='none',sw=1)=>`<rect x="${inset}" y="${inset}" width="${w-inset*2}" height="${h-inset*2}" rx="${Math.max(3,w*.12-inset/2)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
@@ -134,8 +134,8 @@ for(const device of Object.keys(TARGETS)) for(const recipe of RECIPES) for(let b
       args.push('-type','Palette');
     }
     else {
-      args.push('+dither','-colors',device!=='venu2s'?'16':'64');
-      if(device!=='venu2s')args.push('-channel','RGB','-posterize','4','+channel');
+      args.push('+dither','-colors','16');
+      args.push('-channel','RGB','-posterize','4','+channel');
       args.push('-type','Palette');
     }
     args.push('-strip','-define','png:exclude-chunks=date,time','png:-');
