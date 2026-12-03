@@ -3,7 +3,7 @@
   "source": "reference/palettes.json",
   "sourceSHA256": "013ce0bc49b5bb2e53fea9bdfae6a5534fdecff9d21396455a69d05f6c0ee8e0",
   "contractSHA256": "ccdcd8fc1a89dc09f5ec3844dba92e2a85b7d0bf8b6f38d23972a44b8d850878",
-  "rendererSHA256": "fdbe47978421b0204d1033edb316570c9b9f0f5c01e318a249824b9eb4241141",
+  "rendererSHA256": "0e53fe6821df752b16c3d711af0bc4ff8f734e965adbf8896d5f6d05207a01b4",
   "note": "Procedural material adaptations from Lab tokens, not pixel-identical browser captures. Monochrome uses explicit linework. Gabbro native full-color PNGs are reference composites of three bundled tone masks recolored by the native palette.",
   "indexedMasks": [
     {
